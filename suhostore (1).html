@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>SUHOSTORE — Top Up Mobile Legends</title>
+<style>
+:root{--bg:#080d1b;--surface:#111a2e;--surface2:#17233d;--line:#283957;--txt:#f5f7ff;--muted:#a9b7d0;--gold:#ffcf5a;--cyan:#69d8ff;--green:#55d6a2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{height:72px;padding:0 max(5%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080d1bea;position:sticky;top:0;z-index:9;backdrop-filter:blur(14px)}
+.brand{font-size:22px;font-weight:950;letter-spacing:1px}.brand b{color:var(--gold)}nav{display:flex;gap:28px;color:var(--muted);font-size:14px}nav a:hover{color:var(--gold)}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}.hero{padding:58px 0 38px}.hero-inner{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:26px;padding:52px;background:linear-gradient(110deg,#172b50,#101a30 58%,#172746);display:grid;grid-template-columns:1.3fr .7fr;align-items:center;min-height:320px}.hero-inner:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:4%;top:-90px;background:radial-gradient(circle,#58c9ff30,transparent 68%)}.kicker{font-size:12px;letter-spacing:2px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.04;margin:15px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);line-height:1.7;max-width:520px}.hero-art{font-size:126px;text-align:center;z-index:1;filter:drop-shadow(0 15px 25px #0009)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--gold);color:#171b27;border:0;border-radius:11px;padding:13px 19px;font-weight:850;cursor:pointer}.btn.secondary{background:#ffffff10;color:var(--txt);border:1px solid var(--line)}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.section{padding:34px 0}.heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.heading h2{font-size:27px;margin:0 0 6px}.heading p{color:var(--muted);font-size:13px;margin:0}.pill{font-size:11px;color:var(--green);background:#55d6a21a;border:1px solid #55d6a244;padding:7px 10px;border-radius:30px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}.card.featured{border-color:#d9ad48;box-shadow:0 0 28px #ffcf5a10}.ribbon{position:absolute;right:14px;top:14px;font-size:10px;background:var(--gold);color:#171b27;padding:6px 9px;border-radius:20px;font-weight:900}.product-icon{height:65px;width:65px;border-radius:17px;background:#69d8ff14;display:grid;place-items:center;font-size:34px}.card h3{margin:16px 0 6px}.card p{font-size:13px;color:var(--muted);min-height:38px;line-height:1.5}.price{font-size:25px;font-weight:900;margin:17px 0 14px}.price small{font-size:12px;color:var(--muted);font-weight:500}.card button{width:100%}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{border:1px solid var(--line);background:var(--surface);padding:18px;border-radius:15px}.feature strong{display:block;margin:8px 0}.feature span{font-size:13px;color:var(--muted);line-height:1.5}.feature i{font-style:normal;font-size:24px}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:24px}.panel h2{margin-top:0}.panel p{font-size:13px;color:var(--muted);line-height:1.6}
+label{display:block;font-size:13px;color:var(--muted);margin:13px 0 7px}input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0a1223;color:var(--txt);font:inherit}input:focus,select:focus{outline:2px solid var(--cyan)}.paygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pay{border:1px solid var(--line);background:#0a1223;border-radius:10px;padding:11px 5px;text-align:center;color:var(--muted);font-size:12px}.pay b{display:block;color:var(--txt);font-size:14px;margin-bottom:4px}.warning{margin-top:15px;border-left:3px solid var(--gold);background:#ffcf5a0d;padding:12px;border-radius:8px;font-size:12px;color:var(--muted);line-height:1.6}
+.steps{display:grid;gap:15px}.step{display:flex;gap:13px;align-items:flex-start}.num{width:30px;height:30px;border-radius:50%;background:#69d8ff18;color:var(--cyan);display:grid;place-items:center;font-weight:900;flex:none}.step strong{display:block;margin:2px 0 4px}.step span{font-size:13px;color:var(--muted);line-height:1.5}
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.quote{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px;color:var(--muted);font-size:13px;line-height:1.6}.quote b{display:block;color:var(--txt);margin-top:12px}
+.faq details{background:var(--surface);border:1px solid var(--line);padding:15px 18px;border-radius:12px;margin:9px 0}.faq summary{cursor:pointer;font-weight:700}.faq p{color:var(--muted);font-size:13px;line-height:1.6}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:760px){header{height:62px;padding:0 18px}nav{gap:13px;font-size:12px}.hero-inner{padding:30px 24px;grid-template-columns:1fr}.hero-art{font-size:76px;text-align:left;margin-top:8px}.products,.features,.testimonials,.order-grid{grid-template-columns:1fr}.heading{align-items:start;gap:12px;flex-direction:column}.wrap{padding:0 16px}.hero{padding-top:25px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="#">SUHO<b>STORE</b></a><nav><a href="#produk">Produk</a><a href="#cara">Cara Pesan</a><a href="#faq">FAQ</a></nav></header>
+<main class="wrap">
+<section class="hero"><div class="hero-inner"><div><div class="kicker">OFFICIAL-STYLE GAME TOP UP STORE</div><h1>Top Up MLBB<br><span>Tanpa Ribet.</span></h1><p>Weekly Diamond Pass Mobile Legends dengan proses pemesanan praktis. Pilih paket, isi User ID, lalu hubungi admin SUHOSTORE.</p><a class="btn" href="#produk">Jelajahi Produk <span>→</span></a></div><div class="hero-art">💎</div></div></section>
+<section class="section" id="produk"><div class="heading"><div><h2>Weekly Diamond Pass</h2><p>Pilih paket WDP yang kamu butuhkan.</p></div><span class="pill">● LAYANAN PEMESANAN</span></div>
+<div class="products">
+<article class="card"><div class="product-icon">💎</div><h3>1× Weekly Pass</h3><p>1 paket Weekly Diamond Pass Mobile Legends.</p><div class="price">Rp<span>[harga]</span> <small>/ paket</small></div><button class="btn" onclick="pick('1× Weekly Diamond Pass')">Pesan Sekarang</button></article>
+<article class="card featured"><span class="ribbon">POPULER</span><div class="product-icon">💠</div><h3>2× Weekly Pass</h3><p>Paket dua WDP untuk satu kali pemesanan.</p><div class="price">Rp<span>[harga]</span> <small>/ paket</small></div><button class="btn" onclick="pick('2× Weekly Diamond Pass')">Pesan Sekarang</button></article>
+<article class="card"><div class="product-icon">✨</div><h3>3× Weekly Pass</h3><p>Paket tiga WDP untuk satu kali pemesanan.</p><div class="price">Rp<span>[harga]</span> <small>/ paket</small></div><button class="btn" onclick="pick('3× Weekly Diamond Pass')">Pesan Sekarang</button></article>
+</div></section>
+<section class="section"><div class="heading"><div><h2>Kenapa SUHOSTORE?</h2><p>Informasi layanan yang jelas sebelum kamu memesan.</p></div></div><div class="features">
+<div class="feature"><i>⚡</i><strong>Pemesanan praktis</strong><span>Form pesanan langsung tersusun untuk dikirim ke WhatsApp admin.</span></div>
+<div class="feature"><i>🔒</i><strong>Jaga keamanan akun</strong><span>Tidak meminta password atau kode OTP akun game.</span></div>
+<div class="feature"><i>💬</i><strong>Konfirmasi admin</strong><span>Admin mengonfirmasi harga, pembayaran, dan status pesanan.</span></div>
+</div></section>
+<section class="section" id="cara"><div class="heading"><div><h2>Cara Pemesanan</h2><p>Ikuti langkah sederhana berikut.</p></div></div><div class="panel steps">
+<div class="step"><div class="num">1</div><div><strong>Pilih paket WDP</strong><span>Tentukan jumlah Weekly Diamond Pass yang ingin dibeli.</span></div></div>
+<div class="step"><div class="num">2</div><div><strong>Isi data Mobile Legends</strong><span>Masukkan User ID dan Zone ID dengan teliti.</span></div></div>
+<div class="step"><div class="num">3</div><div><strong>Kirim pesanan ke admin</strong><span>Periksa ringkasan pesanan yang terbuka di WhatsApp.</span></div></div>
+<div class="step"><div class="num">4</div><div><strong>Lakukan pembayaran setelah dikonfirmasi</strong><span>Gunakan metode pembayaran yang disepakati dengan admin.</span></div></div>
+</div></section>
+<section class="section"><div class="order-grid">
+<div class="panel"><h2>Form Pemesanan</h2><p>Lengkapi data untuk membuat pesan pesanan ke WhatsApp SUHOSTORE.</p>
+<form onsubmit="sendOrder(event)">
+<label for="product">Pilih produk</label><select id="product" required><option value="">Pilih paket WDP</option><option>1× Weekly Diamond Pass</option><option>2× Weekly Diamond Pass</option><option>3× Weekly Diamond Pass</option></select>
+<label for="uid">User ID</label><input id="uid" inputmode="numeric" placeholder="Masukkan User ID" required>
+<label for="zone">Zone ID</label><input id="zone" inputmode="numeric" placeholder="Masukkan Zone ID" required>
+<label for="buyer">Nama pembeli</label><input id="buyer" placeholder="Nama kamu (opsional)">
+<label for="payment">Metode pembayaran</label><select id="payment" required><option value="">Pilih pembayaran</option><option>QRIS</option><option>DANA</option><option>GoPay</option></select>
+<button class="btn" style="width:100%;margin-top:18px" type="submit">Lanjut ke WhatsApp →</button>
+</form><div class="warning">Jangan berikan password, kode OTP, atau akses login akun kepada siapa pun. Cukup gunakan User ID dan Zone ID sesuai kebutuhan transaksi.</div></div>
+<div class="panel"><h2>Pembayaran</h2><p>Metode pembayaran yang tersedia di SUHOSTORE:</p><div class="paygrid"><div class="pay"><b>QRIS</b>Scan QR</div><div class="pay"><b>DANA</b>E-wallet</div><div class="pay"><b>GoPay</b>E-wallet</div></div><div class="warning">Nomor DANA/GoPay dan gambar QRIS belum ditampilkan. Admin perlu mengirim detail pembayaran yang benar setelah pesanan dikonfirmasi. Jangan transfer ke nomor yang belum diverifikasi.</div><h3 style="margin-top:25px">Status pesanan</h3><p>Setelah mengirim format pesanan, admin akan mengonfirmasi ketersediaan, total harga, dan langkah pembayaran melalui WhatsApp.</p></div>
+</div></section>
+<section class="section"><div class="heading"><div><h2>Ulasan Pelanggan</h2><p>Bagian ini bisa diisi dengan testimoni pembeli asli.</p></div></div><div class="testimonials"><div class="quote">“Tempat untuk menampilkan pengalaman pembeli setelah transaksi selesai.”<b>— Testimoni pelanggan</b></div><div class="quote">“Tambahkan ulasan asli agar calon pembeli lebih mudah mengenal toko.”<b>— Testimoni pelanggan</b></div><div class="quote">“Gunakan ulasan dengan izin dari pelanggan.”<b>— Testimoni pelanggan</b></div></div></section>
+<section class="section faq" id="faq"><div class="heading"><div><h2>Pertanyaan Umum</h2><p>Informasi singkat sebelum melakukan pemesanan.</p></div></div>
+<details><summary>Data apa yang harus disiapkan?</summary><p>Siapkan User ID dan Zone ID Mobile Legends. Jangan pernah membagikan password atau OTP.</p></details>
+<details><summary>Metode pembayaran apa saja?</summary><p>QRIS, DANA, dan GoPay. Detail pembayaran dikonfirmasi admin sebelum kamu membayar.</p></details>
+<details><summary>Berapa lama pesanan diproses?</summary><p>Waktu proses perlu dikonfirmasi langsung oleh admin berdasarkan ketersediaan dan status transaksi.</p></details>
+</section>
+</main>
+<footer><b style="color:var(--txt)">SUHOSTORE</b><br>Top Up Weekly Diamond Pass Mobile Legends<br>SUHOSTORE adalah toko independen dan tidak berafiliasi dengan Moonton atau Mobile Legends: Bang Bang.<br>© 2026 SUHOSTORE. All rights reserved.</footer>
+<script>
+// WAJIB DIGANTI: nomor admin format 62xxxxxxxxxxx, tanpa +, spasi, atau tanda baca.
+const NOMOR_ADMIN = "6281234567890";
+function pick(v){document.getElementById('product').value=v;document.querySelector('.order-grid').scrollIntoView({behavior:'smooth'});}
+function sendOrder(e){e.preventDefault();const p=document.getElementById('product').value,u=document.getElementById('uid').value.trim(),z=document.getElementById('zone').value.trim(),n=document.getElementById('buyer').value.trim()||'-',m=document.getElementById('payment').value;
+const msg=`Halo admin SUHOSTORE, saya ingin memesan:%0A%0AProduk: ${encodeURIComponent(p)}%0AUser ID: ${encodeURIComponent(u)}%0AZone ID: ${encodeURIComponent(z)}%0ANama: ${encodeURIComponent(n)}%0APembayaran: ${encodeURIComponent(m)}%0A%0AMohon konfirmasi harga dan detail pembayaran.`;
+window.open(`https://wa.me/${NOMOR_ADMIN}?text=${msg}`,'_blank');}
+</script>
+</body></html>
